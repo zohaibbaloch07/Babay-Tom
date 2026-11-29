@@ -5,7 +5,8 @@ package.domain = org.zohaibbaloch
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,mp3,wav,ogg,txt
 version = 0.1
-requirements = python3,kivy,cython
+requirements = python3,kivy,cython==0.29.36
+
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
