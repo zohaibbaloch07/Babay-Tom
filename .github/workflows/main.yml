@@ -24,8 +24,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake \
-            libffi-dev libssl-dev autoconf automake
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake \
+            libffi-dev libssl-dev automake
 
       - name: Install Buildozer and Cython
         run: |
@@ -41,4 +41,3 @@ jobs:
         with:
           name: baby-tom-angela-apk
           path: bin/*.apk
-          
