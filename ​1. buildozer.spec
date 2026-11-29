@@ -21,13 +21,7 @@ version = 0.1
 # (list) Application requirements
 requirements = python3,kivy
 
-# (str) Presplash of the application
-#presplash.filename = %(source.dir)s/data/presplash.png
-
-# (str) Icon of the application
-#icon.filename = %(source.dir)s/data/icon.png
-
-# (list) Supported orientations
+# (str) Supported orientations
 orientation = portrait
 
 # (bool) Indicate if the application should be fullscreen or not
@@ -61,4 +55,3 @@ log_level = 2
 
 # (int) Display warning if buildozer is run as root (0 = no, 1 = yes)
 warn_on_root = 1
-
