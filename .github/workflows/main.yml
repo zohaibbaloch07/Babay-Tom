@@ -41,3 +41,7 @@ jobs:
         with:
           name: baby-tom-angela-apk
           path: bin/*.apk
+   - name: Build APK with Buildozer
+     run: |
+       yes | buildozer android debug
+       
