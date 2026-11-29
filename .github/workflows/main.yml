@@ -32,9 +32,13 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
-      - name: Build APK with Buildozer
-        run: |
-          buildozer android debug
+         - name: Build APK with Buildozer
+     run: |
+       yes | sdkmanager --licenses || true
+       buildozer android debug
+       
+        
+       
   
 
       - name: Upload APK artifact
