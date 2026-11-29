@@ -1,4 +1,4 @@
-name: Build Android APK
+name: bulid android APK
 
 on:
   workflow_dispatch:
@@ -32,14 +32,10 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
-         - name: Build APK with Buildozer
-     run: |
-       yes | sdkmanager --licenses || true
-       buildozer android debug
-       
-        
-       
-  
+      - name: Build APK with Buildozer
+        run: |
+          yes | sdkmanager --licenses || true
+          buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
