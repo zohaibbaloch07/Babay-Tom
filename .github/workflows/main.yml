@@ -12,6 +12,7 @@ jobs:
     env:
       ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
       ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
 
     steps:
       - name: Checkout repository
@@ -58,3 +59,4 @@ jobs:
         with:
           name: baby-tom-angela-apk
           path: bin/*.apk
+          
