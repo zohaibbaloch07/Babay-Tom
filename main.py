@@ -57,7 +57,7 @@ class BabyTomAngelaApp(App):
         self.layout.add_widget(self.happy_label)
         self.layout.add_widget(self.happy_bar)
 
-        # Energy / Sleep Bar (New)
+        # Energy / Sleep Bar
         self.energy_label = Label(
             text=f"Energy: {self.energy}%", size_hint=(1, 0.04)
         )
@@ -103,7 +103,10 @@ class BabyTomAngelaApp(App):
 
     def _get_image_path(self, prefix, state):
         path = os.path.join("assets", f"{prefix}_{state}.png")
-        return path if os.path.exists(path) else ""
+        if os.path.exists(path):
+            return path
+        fallback = os.path.join("assets", f"{prefix}_happy.png")
+        return fallback if os.path.exists(fallback) else ""
 
     def _update_pet_image(self, state):
         img_path = self._get_image_path(self._prefix(), state)
@@ -128,7 +131,7 @@ class BabyTomAngelaApp(App):
         self.hunger_label.text = f"Hunger: {self.hunger}%"
         self.energy_bar.value = self.energy
         self.energy_label.text = f"Energy: {self.energy}%"
-        self.status_note.text = f"{self.current_pet} is drinking milk!"
+        self.status_note.text = f"{self.current_pet} is eating!"
         self._update_pet_image("eating")
         self._play_sound("milk.mp3")
 
@@ -150,7 +153,7 @@ class BabyTomAngelaApp(App):
         self.energy_label.text = f"Energy: {self.energy}%"
         self.hunger_bar.value = self.hunger
         self.hunger_label.text = f"Hunger: {self.hunger}%"
-        self.status_note.text = f"{self.current_pet} is taking a nap..."
+        self.status_note.text = f"{self.current_pet} is sleeping..."
         self._update_pet_image("sleeping")
         self._play_sound("sleep.mp3")
 
@@ -166,4 +169,3 @@ class BabyTomAngelaApp(App):
 
 if __name__ == "__main__":
     BabyTomAngelaApp().run()
-    
